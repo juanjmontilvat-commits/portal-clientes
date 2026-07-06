@@ -22,7 +22,7 @@ export default function FacturacionPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl">Facturación del mes</h1>
 
-      <div className="border border-line rounded-card p-5">
+      <div className="border border-line rounded-card shadow-card p-5">
         <p className="text-xs text-muted mb-1">Total en modificaciones extra</p>
         <p className="text-3xl font-medium">${total.toFixed(2)}</p>
       </div>

@@ -46,7 +46,7 @@ export default function LeadsPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl">Leads</h1>
 
-      <div className="border border-line rounded-card p-5">
+      <div className="border border-line rounded-card shadow-card p-5">
         <div className="flex justify-between items-center mb-4">
           <p className="text-sm font-medium">Leads del mes</p>
           <span className={`text-xs px-2 py-1 rounded-lg ${s.className}`}>{s.label}</span>

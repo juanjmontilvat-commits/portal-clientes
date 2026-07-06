@@ -44,7 +44,7 @@ export default function BannersAdmin() {
       <h1 className="font-display text-2xl">Banners de venta cruzada</h1>
       <p className="text-sm text-muted -mt-4">Estos banners aparecen dentro del portal del cliente como gatillos de venta de otros servicios de la agencia.</p>
 
-      <div className="border border-line rounded-card p-5 space-y-3">
+      <div className="border border-line rounded-card shadow-card p-5 space-y-3">
         <input placeholder="Título (ej. 50% off en páginas web)" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="w-full text-sm border border-line rounded-lg px-3 py-2" />
         <input type="file" accept="image/*" onChange={e => setForm({ ...form, file: e.target.files[0] })} className="text-sm" />
         <input placeholder="Link de destino" value={form.link_url} onChange={e => setForm({ ...form, link_url: e.target.value })} className="w-full text-sm border border-line rounded-lg px-3 py-2" />

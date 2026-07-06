@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --client-accent: #1D9E75;
-  --client-accent-soft: #E1F5EE;
+  --client-accent: #C1553D;
+  --client-accent-soft: #FBE7DF;
 }
 
 body {

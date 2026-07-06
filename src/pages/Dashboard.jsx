@@ -6,14 +6,16 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm text-muted">Bienvenida</p>
-        <h1 className="font-display text-2xl">{activeClient?.name}</h1>
+        <p className="text-sm text-accent font-medium">Bienvenida</p>
+        <h1 className="font-display text-3xl mt-1">{activeClient?.name}</h1>
       </div>
       <BannerSlot slot="dashboard_top" />
-      <p className="text-sm text-muted">
-        Usa el menú de la izquierda para ver el calendario, actividades pendientes de aprobación,
-        facturación, ADS y leads.
-      </p>
+      <div className="bg-surface shadow-card rounded-card p-5">
+        <p className="text-sm text-secondary">
+          Usa el menú de la izquierda para ver el calendario, actividades pendientes de
+          aprobación, facturación, ADS y leads.
+        </p>
+      </div>
     </div>
   )
 }

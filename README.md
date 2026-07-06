@@ -1,72 +1,53 @@
 # Portal de cliente — REFRESKITO
 
-App visual multi-cliente para gestión con clientes (arranca con Green Hair).
-React + Vite + Tailwind, backend en Supabase, deploy en Netlify.
+App visual para gestión con Green Hair. React + Vite + Tailwind, backend en
+Supabase, deploy en Netlify.
 
-## Módulos incluidos
+## Solo 2 usuarios
 
-- **Calendario**: feed/stories, detalle de pieza, sugerencias con niveles de
-  facturación (menor/moderado/rediseño), pool de 15 gratis al mes solo para feed.
-- **Actividades generales**: aprobaciones con timestamp, tareas en proceso,
-  solicitudes del cliente, historial.
-- **ADS**: checkpoints semanales de ventas por servicio/canal, ROAS acumulado
-  y semáforo de rentabilidad.
-- **Leads**: registro diario de leads extraídos, validación de cierre por
-  WhatsApp, % de conversión con semáforo.
-- **Facturación**: desglose de modificaciones extra facturadas.
-- **Banners**: espacios de venta cruzada que la agencia administra, visibles
-  para el cliente en cualquier pantalla (componente `BannerSlot`).
+- **CEO Agencia** (tú): acceso total — crea piezas, aprueba nada (las
+  aprueba el cliente), carga ADS, valida leads, sube banners.
+- **CEO Cliente** (Green Hair): ve el calendario, deja sugerencias, aprueba
+  documentos, ve ADS/leads/facturación (solo lectura).
 
-Roles: `ceo_cliente`, `ceo_agencia`, `diseño`, `cuentas`, `gestor_ads`,
-`gestor_ventas`, `gestor_ecommerce` — una misma persona puede tener varios
-roles a la vez (varias filas en `client_members` con el mismo `user_id`).
+## Reconstruir Supabase desde cero
 
-## 1. Levantar el proyecto localmente
+Si ya tenías un proyecto de Supabase con la versión anterior (con más
+roles), primero límpialo:
+
+1. SQL Editor → pega `supabase/reset.sql` → Run.
+2. SQL Editor → pega `supabase/schema.sql` completo → Run.
+3. Storage → si el bucket `banners` no existe, créalo (público). Si ya
+   existe, no lo borres, `schema.sql` ya incluye sus políticas de acceso.
+
+## Crear los 2 usuarios
+
+1. Authentication → Users → Add user → crea tu correo (agencia) y copia su UUID.
+2. Repite para el correo de la CEO de Green Hair y copia su UUID.
+3. SQL Editor, corre (reemplaza ambos UUIDs):
+
+```sql
+insert into clients (name, slug, brand_json)
+values ('Green Hair', 'green-hair', '{"accent": "#C1553D", "accent_soft": "#FBE7DF"}');
+
+insert into billing_limits (client_id, free_pool_monthly)
+select id, 15 from clients where slug = 'green-hair';
+
+insert into client_members (client_id, user_id, role)
+select id, 'TU_UUID_AGENCIA', 'ceo_agencia' from clients where slug = 'green-hair';
+
+insert into client_members (client_id, user_id, role)
+select id, 'UUID_CEO_GREEN_HAIR', 'ceo_cliente' from clients where slug = 'green-hair';
+```
+
+## Local / Netlify
 
 ```bash
 npm install
-cp .env.example .env.local
-# completa VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY
+cp .env.example .env.local   # completa con tu URL y anon key de Supabase
 npm run dev
 ```
 
-## 2. Crear el proyecto en Supabase
-
-1. Crea un proyecto nuevo en supabase.com.
-2. Ve a SQL Editor y pega el contenido de `supabase/schema.sql`, ejecútalo.
-3. Ve a Storage y crea un bucket público llamado `banners` (para las
-   imágenes de venta cruzada).
-4. Crea al menos un registro en `clients` (ej. Green Hair) y un registro en
-   `client_members` que vincule tu usuario de `auth.users` con ese cliente
-   y el rol `ceo_agencia`, para poder entrar y probar todo.
-5. Copia la URL del proyecto y el `anon key` desde Settings → API a tu
-   `.env.local`.
-
-## 3. Subir a GitHub
-
-```bash
-git init
-git add .
-git commit -m "Portal de cliente v1"
-gh repo create refreskitosdigital/portal-clientes --private --source=. --push
-```
-
-(o crea el repo manualmente en GitHub y haz `git remote add origin ...`)
-
-## 4. Deploy en Netlify
-
-1. Conecta el repo en Netlify.
-2. Build command: `npm run build` · Publish directory: `dist`.
-3. En Environment variables agrega `VITE_SUPABASE_URL` y
-   `VITE_SUPABASE_ANON_KEY` (los mismos del `.env.local`).
-4. Deploy.
-
-## Pendiente para siguientes iteraciones
-
-- Formulario de carga de piezas (imagen/video + objetivo + pilares) para el
-  rol `diseño` — hoy las piezas se insertan directo en Supabase.
-- Selector de cliente activo en el header (hoy toma el primero de la lista
-  de membresías del usuario).
-- Notificaciones cuando algo pasa a "requiere tu aprobación".
-- Exportación de la base de ventas de ADS a CSV/Excel desde la UI (la
-  lógica de agregación ya está en `ad_sales_entries`).
+Netlify: Build command `npm run build`, Publish directory `dist`, y las
+mismas dos variables de entorno (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
+en Site settings → Environment variables.

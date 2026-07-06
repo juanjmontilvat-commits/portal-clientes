@@ -51,7 +51,7 @@ export default function AdsPage() {
             <button
               key={ad.id}
               onClick={() => setSelectedAd(ad)}
-              className="text-left border border-line rounded-card p-4 hover:border-accent"
+              className="text-left border border-line rounded-card shadow-card p-4 hover:border-accent"
             >
               <div className="flex justify-between items-start">
                 <div>
@@ -100,7 +100,7 @@ function CheckpointForm({ ad, onSaved }) {
   }
 
   return (
-    <div className="border border-line rounded-card p-5">
+    <div className="border border-line rounded-card shadow-card p-5">
       <p className="text-sm font-medium mb-3">Cargar checkpoint — {ad.name}</p>
       <div className="space-y-2">
         {rows.map((r, i) => (
@@ -146,7 +146,7 @@ function NewAdForm({ clientId, onSaved }) {
   }
 
   return (
-    <div className="border border-line rounded-card p-5 space-y-3">
+    <div className="border border-line rounded-card shadow-card p-5 space-y-3">
       <p className="text-sm font-medium">Nuevo ADS</p>
       <div className="grid grid-cols-3 gap-2">
         <input placeholder="Nombre (ej. ADS de color)" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="text-sm border border-line rounded-lg px-2 py-1.5" />

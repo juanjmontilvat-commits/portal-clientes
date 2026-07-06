@@ -4,25 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#14161A',
-        paper: '#FAFAF8',
+        ink: '#2B211C',
+        paper: '#FBF4EC',
         surface: '#FFFFFF',
-        line: '#E6E5E0',
-        muted: '#8A8A82',
-        // Acento del cliente activo — se sobreescribe en runtime vía CSS variable
-        accent: 'var(--client-accent, #1D9E75)',
-        'accent-soft': 'var(--client-accent-soft, #E1F5EE)',
-        warn: '#BA7517',
-        'warn-soft': '#FAEEDA',
-        danger: '#A32D2D',
-        'danger-soft': '#FCEBEB',
+        line: '#EAE0D2',
+        muted: '#8C7C6D',
+        secondary: '#5A4C40',
+        accent: 'var(--client-accent, #C1553D)',
+        'accent-soft': 'var(--client-accent-soft, #FBE7DF)',
+        gold: '#C99A3C',
+        'gold-soft': '#FBF0DA',
+        warn: '#B9770E',
+        'warn-soft': '#FBEEDA',
+        danger: '#B23B3B',
+        'danger-soft': '#FBEAEA',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['"Fraunces"', 'serif'],
       },
       borderRadius: {
-        card: '14px',
+        card: '18px',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(43,33,28,0.04), 0 4px 16px rgba(43,33,28,0.06)',
       },
     },
   },

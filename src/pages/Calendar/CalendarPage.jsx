@@ -133,7 +133,7 @@ function NewPieceForm({ clientId, onSaved }) {
   }
 
   return (
-    <div className="border border-line rounded-card p-5 mb-6 space-y-3">
+    <div className="border border-line rounded-card shadow-card p-5 mb-6 space-y-3">
       <p className="text-sm font-medium">Nueva pieza</p>
       <div className="grid grid-cols-3 gap-2">
         <input type="date" value={form.scheduled_date} onChange={e => setForm({ ...form, scheduled_date: e.target.value })} className="text-sm border border-line rounded-lg px-2 py-1.5" />

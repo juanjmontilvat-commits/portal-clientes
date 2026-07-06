@@ -3,17 +3,11 @@ import { supabase } from '../lib/supabaseClient'
 
 const AuthContext = createContext(null)
 
-// Todo lo que un rol puede hacer, por módulo. Usado para mostrar/ocultar
-// navegación y acciones en la UI — la seguridad real vive en las políticas
-// RLS de Supabase (ver supabase/schema.sql), esto es solo la capa visual.
+// Solo 2 usuarios en esta app: el CEO de la agencia (acceso total) y el
+// CEO del cliente (ve, aprueba y sugiere, no edita contenido ni configuración).
 export const PERMISSIONS = {
-  ceo_cliente:      { calendar: 'edit_suggestions', activities: 'approve', billing: 'view', ads: 'view', leads: 'view', banners: 'view' },
-  ceo_agencia:       { calendar: 'edit', activities: 'edit', billing: 'edit', ads: 'edit', leads: 'validate', banners: 'edit' },
-  'diseño':          { calendar: 'edit', activities: 'view', billing: 'none', ads: 'none', leads: 'none', banners: 'view' },
-  cuentas:           { calendar: 'view', activities: 'view', billing: 'edit', ads: 'view', leads: 'none', banners: 'view' },
-  gestor_ads:        { calendar: 'none', activities: 'none', billing: 'none', ads: 'edit', leads: 'none', banners: 'view' },
-  gestor_ventas:     { calendar: 'view', activities: 'none', billing: 'none', ads: 'load_checkpoint', leads: 'none', banners: 'view' },
-  gestor_ecommerce:  { calendar: 'none', activities: 'none', billing: 'none', ads: 'none', leads: 'load', banners: 'view' },
+  ceo_cliente: { calendar: 'edit_suggestions', activities: 'approve', billing: 'view', ads: 'view', leads: 'view', banners: 'view' },
+  ceo_agencia: { calendar: 'edit', activities: 'edit', billing: 'edit', ads: 'edit', leads: 'validate', banners: 'edit' },
 }
 
 export function AuthProvider({ children }) {

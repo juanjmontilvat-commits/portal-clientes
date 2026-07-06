@@ -73,7 +73,7 @@ function PieceCard({ piece, onChange }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-5 bg-surface border border-line rounded-card p-5">
+    <div className="grid grid-cols-2 gap-5 bg-surface border border-line rounded-card shadow-card p-5">
       <div>
         <div className="aspect-[4/5] rounded-lg bg-paper border border-line flex items-center justify-center">
           <span className="text-muted text-sm">{piece.format === 'video' ? '▶ Video' : '🖼 Imagen'}</span>

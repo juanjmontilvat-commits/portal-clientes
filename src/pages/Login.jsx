@@ -1,16 +1,27 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loadingLogin, setLoadingLogin] = useState(false)
+  const { session } = useAuth()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (session) navigate('/', { replace: true })
+  }, [session])
 
   async function handleLogin(e) {
     e.preventDefault()
     setError('')
+    setLoadingLogin(true)
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) setError(error.message)
+    setLoadingLogin(false)
   }
 
   return (
@@ -26,7 +37,9 @@ export default function Login() {
           className="w-full text-sm border border-line rounded-lg px-3 py-2"
         />
         {error && <p className="text-sm text-danger">{error}</p>}
-        <button className="w-full bg-ink text-white text-sm rounded-lg py-2">Entrar</button>
+        <button disabled={loadingLogin} className="w-full bg-ink text-white text-sm rounded-lg py-2 disabled:opacity-60">
+          {loadingLogin ? 'Entrando…' : 'Entrar'}
+        </button>
       </form>
     </div>
   )

@@ -33,6 +33,20 @@ export default function ActividadesPage() {
 
   const pending = approvals.filter(a => a.status === 'pendiente')
   const history = approvals.filter(a => a.status !== 'pendiente')
+  const canManage = can('activities') === 'edit'
+
+  async function addApproval(title, due_date) {
+    await supabase.from('approvals').insert({ client_id: activeClientId, title, due_date })
+    load()
+  }
+  async function addTask(title) {
+    await supabase.from('team_tasks').insert({ client_id: activeClientId, title })
+    load()
+  }
+  async function addRequest(title) {
+    await supabase.from('client_requests').insert({ client_id: activeClientId, title })
+    load()
+  }
 
   return (
     <div className="space-y-8">
@@ -61,6 +75,7 @@ export default function ActividadesPage() {
             </div>
           ))}
         </div>
+        {canManage && <QuickAddApproval onAdd={addApproval} />}
       </section>
 
       <section>
@@ -72,6 +87,7 @@ export default function ActividadesPage() {
             </div>
           ))}
         </div>
+        {canManage && <QuickAdd placeholder="Nueva tarea (ej. Editar video testimonial)" onAdd={addTask} />}
       </section>
 
       <section>
@@ -84,6 +100,7 @@ export default function ActividadesPage() {
             </div>
           ))}
         </div>
+        {canManage && <QuickAdd placeholder="Nueva solicitud" onAdd={addRequest} />}
       </section>
 
       <section>
@@ -97,6 +114,43 @@ export default function ActividadesPage() {
           ))}
         </div>
       </section>
+    </div>
+  )
+}
+
+function QuickAdd({ placeholder, onAdd }) {
+  const [value, setValue] = useState('')
+  return (
+    <div className="flex gap-2 mt-2">
+      <input
+        value={value}
+        onChange={e => setValue(e.target.value)}
+        placeholder={placeholder}
+        className="flex-1 text-sm border border-line rounded-lg px-3 py-1.5"
+      />
+      <button
+        onClick={() => { if (value.trim()) { onAdd(value); setValue('') } }}
+        className="text-sm px-3 py-1.5 border border-line rounded-lg hover:bg-paper"
+      >
+        Agregar
+      </button>
+    </div>
+  )
+}
+
+function QuickAddApproval({ onAdd }) {
+  const [title, setTitle] = useState('')
+  const [due, setDue] = useState('')
+  return (
+    <div className="flex gap-2 mt-2">
+      <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Título del documento a aprobar" className="flex-1 text-sm border border-line rounded-lg px-3 py-1.5" />
+      <input type="date" value={due} onChange={e => setDue(e.target.value)} className="text-sm border border-line rounded-lg px-2 py-1.5" />
+      <button
+        onClick={() => { if (title.trim()) { onAdd(title, due || null); setTitle(''); setDue('') } }}
+        className="text-sm px-3 py-1.5 border border-line rounded-lg hover:bg-paper"
+      >
+        Agregar
+      </button>
     </div>
   )
 }

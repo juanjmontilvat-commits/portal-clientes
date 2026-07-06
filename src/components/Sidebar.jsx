@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { supabase } from '../lib/supabaseClient'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Inicio', icon: 'home', module: null },
@@ -42,6 +43,14 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <div className="px-3 py-4 border-t border-line">
+        <button
+          onClick={() => supabase.auth.signOut()}
+          className="w-full text-left px-3 py-2 rounded-lg text-sm text-muted hover:bg-paper"
+        >
+          Cerrar sesión
+        </button>
+      </div>
     </aside>
   )
 }

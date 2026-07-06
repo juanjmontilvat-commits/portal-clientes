@@ -37,6 +37,12 @@ export default function AdsPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl">ADS</h1>
 
+      {canEditAds && (
+        <NewAdForm clientId={activeClientId} onSaved={() => {
+          supabase.from('ads').select('*').eq('client_id', activeClientId).then(({ data }) => setAds(data || []))
+        }} />
+      )}
+
       <div className="grid grid-cols-2 gap-4">
         {ads.map(ad => {
           const t = totals(ad, ad.id === selectedAd?.id ? sales : [])
@@ -119,6 +125,37 @@ function CheckpointForm({ ad, onSaved }) {
         </button>
         <button onClick={save} className="text-sm px-3 py-1.5 border border-line rounded-lg hover:bg-paper flex-1">Guardar checkpoint</button>
       </div>
+    </div>
+  )
+}
+
+function NewAdForm({ clientId, onSaved }) {
+  const [form, setForm] = useState({ name: '', start_date: '', daily_budget: '' })
+  const [saving, setSaving] = useState(false)
+
+  async function save() {
+    if (!form.name || !form.start_date || !form.daily_budget) return alert('Completa todos los campos')
+    setSaving(true)
+    const { error } = await supabase.from('ads').insert({
+      client_id: clientId, name: form.name, start_date: form.start_date, daily_budget: Number(form.daily_budget),
+    })
+    setSaving(false)
+    if (error) return alert(error.message)
+    setForm({ name: '', start_date: '', daily_budget: '' })
+    onSaved?.()
+  }
+
+  return (
+    <div className="border border-line rounded-card p-5 space-y-3">
+      <p className="text-sm font-medium">Nuevo ADS</p>
+      <div className="grid grid-cols-3 gap-2">
+        <input placeholder="Nombre (ej. ADS de color)" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="text-sm border border-line rounded-lg px-2 py-1.5" />
+        <input type="date" value={form.start_date} onChange={e => setForm({ ...form, start_date: e.target.value })} className="text-sm border border-line rounded-lg px-2 py-1.5" />
+        <input type="number" placeholder="Presupuesto diario $" value={form.daily_budget} onChange={e => setForm({ ...form, daily_budget: e.target.value })} className="text-sm border border-line rounded-lg px-2 py-1.5" />
+      </div>
+      <button onClick={save} disabled={saving} className="w-full bg-ink text-white text-sm rounded-lg py-2 disabled:opacity-60">
+        {saving ? 'Guardando…' : 'Crear ADS'}
+      </button>
     </div>
   )
 }
